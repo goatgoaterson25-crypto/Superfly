@@ -1,0 +1,75 @@
+name: Build Superfly Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Create Capacitor Android app
+        run: |
+          mkdir -p android-wrapper/www android-wrapper/assets
+          echo '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>' > android-wrapper/www/index.html
+          cp public/__grok/icon-512.png android-wrapper/assets/icon-only.png
+          cat > android-wrapper/package.json <<'EOF'
+          {
+            "name": "superfly-android",
+            "private": true,
+            "version": "1.0.0",
+            "dependencies": {
+              "@capacitor/android": "latest",
+              "@capacitor/core": "latest"
+            },
+            "devDependencies": {
+              "@capacitor/assets": "latest",
+              "@capacitor/cli": "latest"
+            }
+          }
+          EOF
+          cat > android-wrapper/capacitor.config.json <<'EOF'
+          {
+            "appId": "com.superfly.app",
+            "appName": "Superfly",
+            "webDir": "www",
+            "server": {
+              "url": "https://superfly-one.vercel.app",
+              "cleartext": false,
+              "allowNavigation": ["superfly-one.vercel.app"]
+            }
+          }
+          EOF
+          cd android-wrapper
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: android-wrapper/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: superfly-android-apk
+          path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
