@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "SUPERFLI",
+      "hasCanvas": false,
+      "bodyTextLen": 968,
+      "bodyTextHash": "4dbfb9d6bcd7e2b29c9eef066df4986dfd9e42c34ba0b1445204ac2489c8652d",
+      "bodyTextPrefix": "SUPERFLI // LIVE // MP4://∞ s4r53j...onion • POOL 151 • TOR EXIT",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/sound-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "SUPERFLI",
+      "hasCanvas": false,
+      "bodyTextLen": 983,
+      "bodyTextHash": "949735b73507abffc9721c102cfeb51f82b4fa0decaa214c6cf1d99f6b4bad47",
+      "bodyTextPrefix": "SUPERFLI // LIVE // MP4://∞ 876ivu...onion • POOL 151 • TOR EXIT",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/sound-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/sound-preview.json"
+}

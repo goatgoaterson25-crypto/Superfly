@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "SUPERFLI",
+      "hasCanvas": false,
+      "bodyTextLen": 730,
+      "bodyTextHash": "92613783b2dcf1ecf21d6bdae7b837c7968de0d9ff5d485d56340d7cb09d7fde",
+      "bodyTextPrefix": "PULLING NEXT RANDOM FROM POOL SUPERFLI // LIVE // MP4://∞ boot..",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "SUPERFLI",
+      "hasCanvas": false,
+      "bodyTextLen": 730,
+      "bodyTextHash": "92613783b2dcf1ecf21d6bdae7b837c7968de0d9ff5d485d56340d7cb09d7fde",
+      "bodyTextPrefix": "PULLING NEXT RANDOM FROM POOL SUPERFLI // LIVE // MP4://∞ boot..",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

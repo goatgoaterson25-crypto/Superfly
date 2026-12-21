@@ -1,0 +1,11 @@
+node_modules/
+.vercel/
+.grok/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Never commit pasted attachments or credential dumps
+attachments/
