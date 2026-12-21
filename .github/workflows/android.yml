@@ -18,6 +18,23 @@ jobs:
           echo '{"appId":"com.superfly.app","appName":"Superfly","webDir":"www","server":{"url":"https://superfly-one.vercel.app","cleartext":false}}' > capacitor.config.json
           echo "<html><body>Superfly</body></html>" > www/index.html
           npx cap add android
+      - name: Apply Superfly icon
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y imagemagick
+          for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${spec%:*}; n=${spec#*:}
+            mkdir -p android/app/src/main/res/mipmap-$d
+            convert android-assets/icon-512.png -resize ${n}x${n} android/app/src/main/res/mipmap-$d/ic_launcher.png
+            cp android/app/src/main/res/mipmap-$d/ic_launcher.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png
+          done
+      - name: Set adaptive icon
+        run: |
+          mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
+          convert android-assets/icon-512.png -resize 300x300 -background none -gravity center -extent 432x432 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+          echo '<resources><color name="ic_launcher_background">#000000</color></resources>' > android/app/src/main/res/values/ic_launcher_background.xml
+          for n in ic_launcher ic_launcher_round; do
+            echo '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>' > android/app/src/main/res/mipmap-anydpi-v26/$n.xml
+          done
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
